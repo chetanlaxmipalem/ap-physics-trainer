@@ -1,31 +1,26 @@
 import random
 
 def kinematics_problem():
-    v0 = random.randint(2, 20)      # starting speed, m/s
-    a = random.randint(1, 5)       # acceleration, m/s^2
-    t = random.randint(2, 10)      # time, s
+    v0 = random.randint(2, 20)
+    a = random.randint(1, 5)
+    t = random.randint(2, 10)
     answer = v0 * t + 0.5 * a * t**2
-    question = f"A car moving at {v0} m/s accelerates at {a} m/s^2 for {t} s. How far does it travel, in meters?"
+    question = "A car moving at " + str(v0) + " m/s accelerates at " + str(a) + " m/s^2 for " + str(t) + " s. How far does it travel, in meters?"
     return question, answer
 
 def ask(question, answer):
     print(question)
-    guess = float(input("Your answer (meters): "))
-    correct = abs(guess - answer) <= 0.5
-    if correct:
-        print("Correct!\n")
-    else:
-        print(f"Not quite. The answer was {answer:.1f} m.\n")
-    return correct
+    guess = float(input("Your answer: "))
+    return abs(guess - answer) <= 0.5
 
 def practice(rounds):
-    score = 0
+    counter = 0
+    
     for i in range(rounds):
-        print(f"--- Question {i + 1} of {rounds} ---")
         question, answer = kinematics_problem()
         if ask(question, answer):
-            score += 1
-    print(f"Score: {score}/{rounds}")
+            counter = counter + 1
+    
+    print(counter, "out of", rounds)
 
-if __name__ == "__main__":
-    practice(5)
+practice(5)
