@@ -27,4 +27,4 @@ python3 -m unittest
 
 ## How this was made
 
-The first version had the kinematics and projectile generators, the answer check and the scoring loop. Levels, worked steps, unit checking, test mode and the tests were added later with AI help.
+Chetan runs this project and built it with AI help. Version 1 had two problem types and a score. Version 2 added levels, worked steps, unit checking, test mode and automated tests.
